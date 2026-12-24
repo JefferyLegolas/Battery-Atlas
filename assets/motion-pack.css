@@ -1,0 +1,1655 @@
+/* ==========================================================================
+   BATTERY ATLAS · MOTION-PACK.CSS — Editorial Motorsport Kinetic Choreography
+   Inspired by landonorris.com (OFF+BRAND) for Battery Atlas (index & explore).
+   Strict Palette ONLY:
+     Bone Paper #F4F4ED / #E9E9DF / #FAFAF5
+     Deep Olive #1E2219 / #282D22 · Matte Carbon #111513
+     Ink #111718 · Flat Racing Lime #D2FF00
+   Loaded immediately after assets/theme-kinetic.css; paired with assets/motion-pack.js.
+   ========================================================================== */
+
+:root {
+  /* Lando-inspired motorsport easing grammar */
+  --km-ease-snap: cubic-bezier(1, 0, 0.37, 1);
+  --km-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --km-ease-back: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --km-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Live physics variables driven by motion-pack.js unified 60fps rAF loop */
+  --scroll-vel: 0;       /* damped scroll velocity, clamped -1..1 */
+  --scroll-prog: 0;      /* normalized page scroll progress, 0..1 */
+  --grid-x: 0px;         /* pointer-velocity impulse X for hero drafting grid */
+  --grid-y: 0px;         /* pointer-velocity impulse Y for hero drafting grid */
+  --grid-vel: 0;         /* pointer speed impulse 0..1 for hero drafting grid */
+}
+
+/* ==========================================================================
+   0. OVERFLOW, STICKY PRESERVATION, HERO GAP & MODAL SAFETY GUARDRAILS
+   ========================================================================== */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip !important;
+  }
+}
+
+.intro,
+.explore-banner,
+.workbench,
+.results-section,
+.lab,
+.lab-heading,
+.evidence,
+.conclusion,
+footer {
+  position: relative;
+}
+
+.results-section {
+  overflow-x: clip;
+}
+
+/* CRITICAL: Keep watermark & divider layers strictly out of CSS Grid flow
+   so .intro > :not(.hero-topo-svg) and footer grid NEVER create blank gaps! */
+.intro > .km-watermark-layer,
+.explore-banner > .km-watermark-layer,
+.workbench > .km-watermark-layer,
+.results-section > .km-watermark-layer,
+.lab > .km-watermark-layer,
+.evidence > .km-watermark-layer,
+footer > .km-watermark-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+.intro > .km-divider-line,
+.explore-banner > .km-divider-line,
+.workbench > .km-divider-line,
+.results-section > .km-divider-line,
+.lab > .km-divider-line,
+.evidence > .km-divider-line,
+footer > .km-divider-line {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+/* Keep foreground content strictly above watermarks & drafting grids */
+.intro > :not(.hero-topo-svg):not(.km-watermark-layer):not(.km-divider-line),
+.explore-banner > :not(.km-watermark-layer):not(.km-divider-line),
+.workbench > :not(.km-watermark-layer):not(.km-divider-line),
+.results-section > :not(.km-watermark-layer):not(.km-divider-line),
+.lab > :not(.km-watermark-layer):not(.km-divider-line),
+.lab-heading > :not(.km-watermark-layer):not(.km-divider-line),
+.conclusion > :not(.km-watermark-layer):not(.km-divider-line),
+footer > :not(.footer-tab-notch):not(.km-watermark-layer):not(.km-divider-line) {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-tab-notch {
+  z-index: 5 !important;
+}
+
+/* CRITICAL: Zero lingering cursor reticle or hover preview over open <dialog> modals */
+body:has(dialog[open]) .atlas-cursor-dot,
+body:has(dialog[open]) .atlas-cursor-ring,
+body:has(dialog[open]) .km-hover-preview,
+body:has(dialog[open]) .km-lap-rail,
+body.km-dialog-open .atlas-cursor-dot,
+body.km-dialog-open .atlas-cursor-ring,
+body.km-dialog-open .km-hover-preview,
+body.km-dialog-open .km-lap-rail {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* CRITICAL: .eyebrow legibility — lime bottom-highlight strictly behind text (z-index: -1) */
+.eyebrow {
+  isolation: isolate !important;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow > * {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow::after {
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* Dark olive lab header on explore.html (enables smooth light -> dark -> light topbar inversion) */
+body.explore-page .lab-heading {
+  background: var(--olive) !important;
+  color: var(--on-dark) !important;
+  border-bottom: 1.5px solid var(--ink) !important;
+  overflow: hidden;
+}
+
+body.explore-page .lab-heading h2 {
+  color: var(--on-dark) !important;
+}
+
+body.explore-page .lab-heading > p:last-child {
+  color: var(--on-dark-muted) !important;
+}
+
+body.explore-page .lab-heading .eyebrow {
+  color: var(--lime) !important;
+}
+
+body.explore-page .lab-heading .eyebrow::before {
+  background: var(--lime) !important;
+}
+
+body.explore-page .lab-heading .eyebrow::after {
+  background: rgba(210, 255, 0, 0.22) !important;
+  z-index: -1 !important;
+}
+
+/* ==========================================================================
+   1. MASKED KINETIC SPLIT-WORD HEADLINES (Blink-safe .km-punct-pair)
+   Never hides bare [data-kinetic-text]; masks activate only after JS marks
+   .km-split-ready so unsplit or freshly swapped headings are always legible.
+   ========================================================================== */
+.km-word-mask,
+.km-line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.06em 0.16em 0.02em;
+  margin: -0.08em -0.06em -0.16em -0.02em;
+}
+
+.km-punct-pair {
+  display: inline;
+  white-space: nowrap;
+}
+
+.km-word,
+.km-line {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0) rotateZ(0deg);
+  opacity: 1;
+  transition:
+    transform 0.82s var(--km-ease-expo),
+    opacity 0.44s var(--km-ease-smooth);
+  transition-delay: calc(var(--wi, 0) * 30ms);
+}
+
+.km-split-ready:not(.km-in) .km-word,
+.km-split-ready:not(.km-in) .km-line {
+  transform: translate3d(0, 118%, 0) rotateZ(1.3deg);
+  opacity: 0;
+}
+
+.km-split-ready.km-in .km-word,
+.km-split-ready.km-in .km-line {
+  transform: translate3d(0, 0, 0) rotateZ(0deg);
+  opacity: 1;
+}
+
+/* Animated editorial lime highlighter sweep on hero italic serif emphasis spans */
+.intro h1.km-split-ready em {
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 100%;
+  transition: background-size 0.72s var(--km-ease-snap) 0.24s;
+}
+
+.intro h1.km-split-ready:not(.km-in) em {
+  background-size: 0% 100%;
+}
+
+.intro h1.km-split-ready.km-in em {
+  background-size: 100% 100%;
+}
+
+/* ==========================================================================
+   2. ANGLED CLIP-PATH CURTAIN REVEALS + 3PX RACING-LIME LEAD SWEEP
+   Releases clip-path to none after animation so outer hover box-shadows are
+   NEVER clipped; preserves the 16px chamfered silhouette on .workbench.
+   ========================================================================== */
+.km-curtain {
+  position: relative;
+  --reveal-p: 0;
+}
+
+.km-curtain:not(.workbench):not(.km-curtain-in) {
+  opacity: 0;
+  clip-path: polygon(0 100%, 100% 92%, 100% 100%, 0 100%);
+}
+
+[data-curtain="left"].km-curtain:not(.workbench):not(.km-curtain-in) {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+[data-curtain="diag"].km-curtain:not(.workbench):not(.km-curtain-in) {
+  clip-path: polygon(0 0, 8% 0, 0 12%, 0 12%);
+}
+
+.km-curtain:not(.workbench).km-curtain-in {
+  opacity: 1;
+  clip-path: none;
+  animation: kmCurtainUp 0.78s var(--km-ease-snap) backwards;
+}
+
+[data-curtain="left"].km-curtain:not(.workbench).km-curtain-in {
+  animation-name: kmCurtainLeft;
+}
+
+[data-curtain="diag"].km-curtain:not(.workbench).km-curtain-in {
+  animation-name: kmCurtainDiag;
+}
+
+/* Preserve the 16px double-chamfered silhouette on .workbench */
+.workbench.km-curtain:not(.km-curtain-in) {
+  opacity: 0;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 16px, 16px 16px, 0 0);
+}
+
+.workbench.km-curtain.km-curtain-in {
+  opacity: 1;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  animation: kmCurtainChamfer 0.84s var(--km-ease-snap) backwards;
+}
+
+@keyframes kmCurtainUp {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 100%, 100% 90%, 100% 100%, 0 100%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(-12px -12px, calc(100% + 12px) -12px, calc(100% + 12px) calc(100% + 12px), -12px calc(100% + 12px));
+  }
+}
+
+@keyframes kmCurtainLeft {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(-12px -12px, calc(100% + 12px) -12px, calc(100% + 12px) calc(100% + 12px), -12px calc(100% + 12px));
+  }
+}
+
+@keyframes kmCurtainDiag {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 0, 8% 0, 0 12%, 0 12%);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(-12px -12px, calc(100% + 12px) -12px, calc(100% + 12px) calc(100% + 12px), -12px calc(100% + 12px));
+  }
+}
+
+@keyframes kmCurtainChamfer {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 16px, 16px 16px, 0 0);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+}
+
+/* Transient 3px flat racing-lime lead-edge sweep on ::before
+   Skipped on [data-dark-grid] nodes whose ::before hosts the dot-matrix texture,
+   and uses fill-mode: none so tilt hover sheen takes over cleanly afterwards. */
+.km-curtain.km-curtain-in:not([data-dark-grid]):not(:hover):not(.km-tilting)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background-repeat: no-repeat;
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--lime) 0%,
+    var(--lime) 3px,
+    transparent 3px
+  );
+  background-size: 100% 100%;
+  opacity: 0;
+  animation: kmCurtainLeadUp 0.72s var(--km-ease-snap) none;
+}
+
+.battery-result.km-curtain::before,
+.slot.km-curtain::before,
+body.explore-page nav#experiments button.km-curtain::before {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+[data-curtain="left"].km-curtain.km-curtain-in:not([data-dark-grid]):not(:hover):not(.km-tilting)::before {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--lime) 0%,
+    var(--lime) 3px,
+    transparent 3px
+  );
+  animation-name: kmCurtainLeadLeft;
+}
+
+[data-curtain="diag"].km-curtain.km-curtain-in:not([data-dark-grid]):not(:hover):not(.km-tilting)::before {
+  background-image: linear-gradient(
+    135deg,
+    transparent 48.8%,
+    var(--lime) 49.4%,
+    var(--lime) 50.6%,
+    transparent 51.2%
+  );
+  background-size: 240% 240%;
+  animation-name: kmCurtainLeadDiag;
+}
+
+@keyframes kmCurtainLeadUp {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 96%, 0);
+  }
+  75% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes kmCurtainLeadLeft {
+  0% {
+    opacity: 1;
+    transform: translate3d(0%, 0, 0);
+  }
+  78% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(98%, 0, 0);
+  }
+}
+
+@keyframes kmCurtainLeadDiag {
+  0% {
+    opacity: 1;
+    background-position: 0% 0%;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    background-position: 100% 100%;
+  }
+}
+
+/* ==========================================================================
+   3. UNIFIED 60FPS PHYSICS LAYER: PARALLAX + VELOCITY SKEW + 3D TILT
+   Separates discrete CSS transitions (translate: reveal + hover lift) from
+   continuous 60fps JS rAF physics (transform: parallax + 3D tilt + vel skew)
+   so JS springs run with zero CSS transition lag and zero transform clashes.
+   ========================================================================== */
+[data-tilt],
+.km-tilt {
+  position: relative;
+}
+
+[data-tilt],
+[data-vel-skew],
+[data-parallax]:not(#atlasHeroTopo),
+.km-tilt {
+  --py: 0px;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --km-hover-y: 0px;
+  --km-skew-mult: 0;
+  will-change: transform;
+}
+
+[data-vel-skew] {
+  --km-skew-mult: 1.2;
+}
+
+/* Override theme-kinetic.css transform transitions on physics-enhanced cards */
+.battery-result.km-tilt,
+.battery-result[data-tilt],
+.battery-result[data-vel-skew],
+.slot.km-tilt,
+.slot[data-tilt],
+.explore-banner.km-tilt,
+.explore-banner[data-tilt],
+body.explore-page nav#experiments button.km-tilt,
+body.explore-page nav#experiments button[data-tilt],
+body.explore-page .evidence > div.km-tilt {
+  translate: 0 var(--km-hover-y, 0px);
+  transition:
+    opacity 0.52s var(--km-ease-expo),
+    translate 0.34s var(--km-ease-expo),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.24s var(--km-ease-expo) !important;
+}
+
+/* Keep .kinetic-card reveal on individual `translate` instead of `transform` */
+.battery-result.kinetic-card:not(.in-view):not(.km-in) {
+  opacity: 0;
+  translate: 0 22px;
+  transform: none;
+}
+
+.battery-result.kinetic-card.in-view,
+.battery-result.kinetic-card.km-in {
+  opacity: 1;
+  translate: 0 var(--km-hover-y, 0px);
+}
+
+/* Continuous 60fps composed physics transform — NO transition on transform */
+.battery-result.km-tilt.in-view,
+.battery-result.km-tilt.km-in,
+.battery-result.km-tilt:not(.kinetic-card),
+.slot.km-tilt,
+.slot[data-tilt],
+.explore-banner.km-tilt,
+.explore-banner[data-tilt],
+body.explore-page nav#experiments button.km-tilt,
+body.explore-page .evidence > div.km-tilt,
+[data-tilt]:not(.kinetic-card):not(.slot):not(.battery-result),
+[data-vel-skew]:not(.kinetic-card):not(.slot):not(.battery-result),
+[data-parallax]:not(#atlasHeroTopo) {
+  transform:
+    perspective(1000px)
+    translate3d(0, var(--py, 0px), 0)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    skewY(calc(var(--scroll-vel, 0) * var(--km-skew-mult, 0) * 1deg)) !important;
+}
+
+/* #atlasHeroTopo already receives inline style.transform from theme-kinetic.js on mousemove;
+   layer scroll parallax cleanly on individual `translate` so both compose! */
+#atlasHeroTopo[data-parallax] {
+  translate: 0 var(--py, 0px);
+}
+
+/* ==========================================================================
+   4. GIANT DRIFTING EDITORIAL WATERMARK TYPOGRAPHY
+   ========================================================================== */
+.km-watermark-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.intro .km-watermark-layer {
+  align-items: flex-end;
+  padding-bottom: 6px;
+}
+
+.results-section .km-watermark-layer {
+  align-items: flex-start;
+  padding-top: 22px;
+}
+
+.lab .km-watermark-layer {
+  align-items: flex-end;
+  padding-bottom: 18px;
+}
+
+.km-watermark-text {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 11.8vw, 10.6rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.052;
+  transform:
+    translate3d(var(--wx, 0px), 0, 0)
+    skewX(calc(var(--scroll-vel, 0) * -4.2deg));
+  will-change: transform;
+}
+
+/* Outlined editorial motorsport stroke on dark olive & matte carbon surfaces */
+.explore-banner .km-watermark-text,
+.workbench .km-watermark-text,
+footer .km-watermark-text {
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(210, 255, 0, 0.14);
+  opacity: 1;
+}
+
+.explore-banner .km-watermark-text {
+  font-size: clamp(2.8rem, 7.6vw, 6.2rem);
+}
+
+.workbench .km-watermark-text {
+  font-size: clamp(3.4rem, 9.2vw, 7.8rem);
+}
+
+footer .km-watermark-text {
+  font-size: clamp(3rem, 8.6vw, 7.2rem);
+  -webkit-text-stroke-width: 1.25px;
+}
+
+/* ==========================================================================
+   5. SPRING 3D TILT + RAZOR-THIN SPECULAR HAIRLINE + CHAMFER NOTCH (z-index:4)
+      + SCOPED SIBLING GRID SPOTLIGHT (:has(> *:hover))
+   ========================================================================== */
+
+/* Chamfer corner notches strictly above card border-trace/specular overlays */
+.battery-result::after {
+  z-index: 4 !important;
+}
+
+/* Give .slot (workbench) and explore experiment buttons matching 14px top-right chamfer */
+.slot {
+  position: relative;
+}
+
+.slot::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 14px;
+  height: 14px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    225deg,
+    var(--olive) 48%,
+    var(--line-dark) 49%,
+    var(--line-dark) 57%,
+    transparent 58%
+  );
+  transition: background 0.2s ease;
+}
+
+.slot:hover::after {
+  background: linear-gradient(
+    225deg,
+    var(--lime) 48%,
+    var(--ink) 49%,
+    var(--ink) 58%,
+    transparent 59%
+  );
+}
+
+body.explore-page nav#experiments button {
+  position: relative;
+}
+
+body.explore-page nav#experiments button::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 14px;
+  height: 14px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    225deg,
+    var(--paper) 48%,
+    var(--line-strong) 49%,
+    var(--line-strong) 57%,
+    transparent 58%
+  );
+  transition: background 0.2s ease;
+}
+
+body.explore-page nav#experiments button:hover::after,
+body.explore-page nav#experiments button[aria-pressed="true"]::after {
+  background: linear-gradient(
+    225deg,
+    var(--lime) 48%,
+    var(--ink) 49%,
+    var(--ink) 58%,
+    transparent 59%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .battery-result.km-tilt:hover,
+  .battery-result[data-tilt]:hover,
+  .slot.km-tilt:hover,
+  .slot[data-tilt]:hover {
+    --km-hover-y: -4px;
+    transition-delay: 0ms !important;
+  }
+
+  /* Restrain outer hover shadow on tilt-traced light cards so the 2px racing-lime
+     border trace + z-index:4 chamfer notch stay razor-clean without neon pooling */
+  .battery-result.km-tilt:hover,
+  .battery-result[data-tilt]:hover {
+    box-shadow: 4px 4px 0 0 rgba(17, 23, 24, 0.16) !important;
+  }
+
+  body.explore-page nav#experiments button.km-tilt:hover,
+  .explore-banner.km-tilt:hover,
+  body.explore-page .evidence > div.km-tilt:hover {
+    --km-hover-y: -3px;
+    transition-delay: 0ms !important;
+  }
+
+  body.explore-page nav#experiments button.km-tilt:hover {
+    box-shadow: 4px 4px 0 0 rgba(17, 23, 24, 0.16) !important;
+  }
+
+  /* Directional razor-thin metallic specular hairline + 2px racing-lime border trace */
+  [data-tilt]:not([data-dark-grid])::before,
+  .km-tilt:not([data-dark-grid])::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    background-repeat: no-repeat;
+    background-image:
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(
+        126deg,
+        transparent 49.55%,
+        rgba(17, 23, 24, 0.04) 49.9%,
+        rgba(210, 255, 0, 0.12) 50%,
+        rgba(17, 23, 24, 0.04) 50.1%,
+        transparent 50.45%
+      );
+    background-position:
+      top left,
+      bottom left,
+      bottom right,
+      top left,
+      var(--mx, 50%) var(--my, 50%);
+    background-size:
+      0% 2px,
+      0% 2px,
+      2px 0%,
+      2px 0%,
+      220% 220%;
+    transition:
+      opacity 0.26s var(--km-ease-smooth),
+      background-size 0.44s var(--km-ease-expo);
+  }
+
+  /* Clip border trace + hairline cleanly inside the 14px top-right chamfer cutout */
+  .battery-result.km-tilt::before,
+  .slot.km-tilt::before,
+  body.explore-page nav#experiments button.km-tilt::before {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  /* Understated hairline on dark cards */
+  .slot.km-tilt::before,
+  body.explore-page nav#experiments button[aria-pressed="true"].km-tilt::before {
+    background-image:
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(var(--lime), var(--lime)),
+      linear-gradient(
+        126deg,
+        transparent 49.55%,
+        rgba(210, 255, 0, 0.06) 49.9%,
+        rgba(210, 255, 0, 0.12) 50%,
+        rgba(210, 255, 0, 0.06) 50.1%,
+        transparent 50.45%
+      );
+  }
+
+  [data-tilt]:not([data-dark-grid]):hover::before,
+  [data-tilt]:not([data-dark-grid]).km-tilting::before,
+  .km-tilt:not([data-dark-grid]):hover::before,
+  .km-tilt:not([data-dark-grid]).km-tilting::before {
+    animation: none;
+    opacity: 1;
+    background-size:
+      100% 2px,
+      100% 2px,
+      2px 100%,
+      2px 100%,
+      220% 220%;
+  }
+
+  .battery-result.km-tilt:hover::before,
+  .battery-result.km-tilt.km-tilting::before,
+  .slot.km-tilt:hover::before,
+  .slot.km-tilt.km-tilting::before,
+  body.explore-page nav#experiments button.km-tilt:hover::before,
+  body.explore-page nav#experiments button.km-tilt.km-tilting::before {
+    background-size:
+      calc(100% - 14px) 2px,
+      100% 2px,
+      2px calc(100% - 14px),
+      2px 100%,
+      220% 220%;
+  }
+
+  /* Scoped sibling spotlight: dims siblings ONLY when a direct card child is hovered (never on gaps) */
+  [data-grid-focus]:has(> .battery-result:hover) > .battery-result:not(:hover),
+  [data-grid-focus]:has(> .slot:hover) > .slot:not(:hover),
+  [data-grid-focus]:has(> button:hover) > button:not(:hover),
+  [data-grid-focus]:has(> div:not(.km-divider-line):not(.km-watermark-layer):hover) > div:not(.km-divider-line):not(.km-watermark-layer):not(:hover) {
+    opacity: 0.78;
+  }
+
+  [data-grid-focus] > *:hover {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   6. STAGGERED CASCADES + FILTER-SWITCH .km-filter-enter CHOREOGRAPHY
+      + DRAWER STAGGER
+   ========================================================================== */
+.km-stagger-item {
+  --stagger-i: 0;
+}
+
+.km-stagger-item:not(.km-in):not(.in-view):not(.km-curtain-in) {
+  opacity: 0;
+  translate: 0 20px;
+}
+
+.km-stagger-item.km-in,
+.km-stagger-item.in-view,
+.km-stagger-item.km-curtain-in {
+  opacity: 1;
+  translate: 0 var(--km-hover-y, 0px);
+  transition:
+    opacity 0.54s var(--km-ease-expo),
+    translate 0.58s var(--km-ease-expo),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.24s var(--km-ease-expo);
+  transition-delay: calc(var(--stagger-i, 0) * 46ms);
+}
+
+.km-stagger-item:hover {
+  transition-delay: 0ms !important;
+}
+
+/* Staggered filter / experiment-switch re-entry choreography */
+@keyframes kmFilterEnter {
+  0% {
+    opacity: 0;
+    scale: 0.96;
+    clip-path: polygon(0 18%, 100% 10%, 100% 100%, 0 100%);
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    clip-path: polygon(-12px -12px, calc(100% + 12px) -12px, calc(100% + 12px) calc(100% + 12px), -12px calc(100% + 12px));
+  }
+}
+
+.battery-result.km-filter-enter,
+.battery-result.km-curtain.km-curtain-in.km-filter-enter,
+body.explore-page .claim.km-filter-enter,
+body.explore-page #diagram.km-filter-enter {
+  opacity: 1 !important;
+  translate: 0 var(--km-hover-y, 0px);
+  animation: kmFilterEnter 0.46s var(--km-ease-expo) backwards;
+  animation-delay: calc(var(--stagger-i, 0) * 42ms);
+}
+
+/* Fullscreen dark-olive navigation drawer staggered entrance */
+.atlas-drawer .drawer-item {
+  transition:
+    padding-left 0.25s var(--km-ease-expo),
+    color 0.2s ease,
+    opacity 0.42s var(--km-ease-expo),
+    translate 0.54s var(--km-ease-expo);
+}
+
+.atlas-drawer:not(.is-open) .drawer-item,
+.atlas-drawer .drawer-item.km-stagger-item:not(.km-in) {
+  opacity: 0;
+  translate: 28px 0;
+}
+
+.atlas-drawer.is-open .drawer-item.km-in,
+.atlas-drawer.is-open .drawer-item:not(.km-stagger-item) {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(var(--stagger-i, 0) * 48ms + 85ms);
+}
+
+.atlas-drawer.is-open .drawer-item:hover {
+  transition-delay: 0ms !important;
+}
+
+/* ==========================================================================
+   7. HARMONIC SPRING MAGNETIC CONTROLS & TACTILE PILL SNAP
+   motion-pack.js drives 2nd-order harmonic spring via inline transform, so
+   transform stays un-transitioned on .km-magnetic for zero lag.
+   ========================================================================== */
+[data-magnetic],
+.km-magnetic {
+  will-change: transform;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    scale 0.22s var(--km-ease-back) !important;
+}
+
+[data-magnetic]:active,
+.km-magnetic:active,
+.tab:active,
+.examples button:active,
+body.explore-page .choices button:active {
+  scale: 0.96;
+  transition: scale 0.14s var(--km-ease-back) !important;
+}
+
+/* ==========================================================================
+   8. MOTORSPORT TELEMETRY ODOMETER COUNTERS & REACTIVE FLIP PULSES
+   ========================================================================== */
+[data-countup],
+#systemCount,
+#matchCount,
+#progressValue,
+.metric-card dd strong,
+.compare-value > strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.km-counting {
+  color: var(--olive) !important;
+  transition: color 0.18s ease;
+}
+
+.topbar.km-dark .km-counting,
+body.explore-page > header.km-dark .km-counting,
+.workbench .km-counting,
+body.explore-page .lab-heading .km-counting {
+  color: var(--lime) !important;
+}
+
+@keyframes kmStepFlip {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -42%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.km-step-flip {
+  display: inline-block;
+  animation: kmStepFlip 0.34s var(--km-ease-expo) both;
+}
+
+@keyframes kmCalcFlash {
+  0% {
+    background-color: var(--lime);
+    color: var(--ink);
+  }
+  100% {
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+.km-calc-flash {
+  padding: 0 3px;
+  border-radius: 1px;
+  animation: kmCalcFlash 0.42s var(--km-ease-expo) both;
+}
+
+/* ==========================================================================
+   9. THEME-INVERTING TOPBAR + SLIDING ACTIVE NAV UNDERLINE + DESKTOP LAP-RAIL
+   ========================================================================== */
+.atlas-nav-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 auto;
+}
+
+.atlas-nav-links a {
+  position: relative;
+  padding: 6px 2px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.atlas-nav-links a:hover,
+.atlas-nav-links a.active {
+  color: var(--ink);
+}
+
+.km-nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2.5px;
+  width: var(--nav-w, 0px);
+  transform: translate3d(var(--nav-x, 0px), 0, 0);
+  background: var(--ink);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width;
+  transition:
+    transform 0.42s var(--km-ease-expo),
+    width 0.42s var(--km-ease-expo),
+    opacity 0.22s ease,
+    background-color 0.28s ease;
+}
+
+.km-nav-indicator.km-no-trans {
+  transition: none !important;
+}
+
+.km-nav-indicator.is-visible {
+  opacity: 1;
+}
+
+/* Theme-inverting topbar over dark olive sections */
+.topbar.km-dark,
+body.explore-page > header.km-dark {
+  background: rgba(30, 34, 25, 0.94) !important;
+  border-bottom-color: var(--line-dark) !important;
+  color: var(--on-dark) !important;
+}
+
+.topbar.km-dark .brand,
+body.explore-page > header.km-dark .brand {
+  color: var(--on-dark) !important;
+}
+
+.topbar.km-dark .brand-mark {
+  background: var(--lime) !important;
+}
+
+.topbar.km-dark .brand-mark i {
+  background: var(--ink) !important;
+}
+
+.topbar.km-dark .brand small,
+body.explore-page > header.km-dark .brand small,
+.topbar.km-dark .atlas-nav-links a,
+body.explore-page > header.km-dark .atlas-nav-links a {
+  color: var(--on-dark-muted) !important;
+}
+
+.topbar.km-dark .atlas-nav-links a:hover,
+.topbar.km-dark .atlas-nav-links a.active,
+body.explore-page > header.km-dark .atlas-nav-links a:hover,
+body.explore-page > header.km-dark .atlas-nav-links a.active {
+  color: var(--lime) !important;
+}
+
+.topbar.km-dark .km-nav-indicator,
+body.explore-page > header.km-dark .km-nav-indicator,
+body.drawer-open .km-nav-indicator {
+  background: var(--lime);
+}
+
+.topbar.km-dark .database-stat,
+body.explore-page > header.km-dark .database-stat {
+  background: var(--carbon) !important;
+  border-color: var(--line-dark) !important;
+  color: var(--lime) !important;
+}
+
+.topbar.km-dark .database-stat b,
+body.explore-page > header.km-dark .database-stat b,
+.topbar.km-dark .stat-pct,
+body.explore-page > header.km-dark .stat-pct {
+  color: var(--lime) !important;
+  border-left-color: var(--line-dark) !important;
+}
+
+.topbar.km-dark .database-stat span,
+body.explore-page > header.km-dark .database-stat span {
+  background: var(--lime) !important;
+}
+
+.topbar.km-dark .nav-cta-btn,
+body.explore-page > header.km-dark .nav-cta-btn {
+  background: var(--lime) !important;
+  border-color: var(--lime) !important;
+  color: var(--ink) !important;
+}
+
+.topbar.km-dark .nav-cta-btn:hover,
+body.explore-page > header.km-dark .nav-cta-btn:hover {
+  background: var(--on-dark) !important;
+  border-color: var(--on-dark) !important;
+  color: var(--ink) !important;
+}
+
+.topbar.km-dark .menu-square {
+  background: var(--carbon) !important;
+}
+
+.topbar.km-dark .menu-ring-track {
+  stroke: var(--line-dark);
+}
+
+.topbar.km-dark .menu-ring-fill {
+  stroke: var(--lime);
+}
+
+.topbar.km-dark .menu-bars i {
+  background: var(--lime);
+}
+
+body.km-topbar-dark .atlas-scroll-bar {
+  background: var(--lime);
+}
+
+@media (max-width: 1120px) {
+  .atlas-nav-links {
+    display: none;
+  }
+}
+
+/* Desktop Vertical Race Lap-Rail (#kmLapRail, >=1280px only) */
+.km-lap-rail {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .km-lap-rail {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 95;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 8px;
+    background: rgba(250, 250, 245, 0.92);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    backdrop-filter: blur(6px);
+    --lap-prog: 0;
+    transition:
+      background-color 0.32s var(--km-ease-smooth),
+      border-color 0.32s var(--km-ease-smooth),
+      opacity 0.25s ease;
+  }
+
+  .km-lap-rail.km-dark {
+    background: rgba(17, 21, 19, 0.92);
+    border-color: var(--line-dark);
+  }
+
+  .km-lap-rail.km-hidden,
+  body.drawer-open .km-lap-rail {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .km-lap-track {
+    position: relative;
+    width: 2.5px;
+    flex-shrink: 0;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .km-lap-rail.km-dark .km-lap-track {
+    background: var(--line-dark);
+  }
+
+  .km-lap-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform-origin: top center;
+    transform: scaleY(var(--lap-prog, 0));
+    will-change: transform;
+  }
+
+  .km-lap-rail.km-dark .km-lap-fill {
+    background: var(--lime);
+  }
+
+  .km-lap-ticks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .km-lap-tick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid transparent;
+    border-radius: 1px;
+    background: transparent;
+    color: var(--ink-dim);
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.24s var(--km-ease-expo);
+  }
+
+  .km-lap-rail.km-dark .km-lap-tick {
+    color: var(--on-dark-muted);
+  }
+
+  .km-lap-code {
+    line-height: 1;
+  }
+
+  .km-lap-pip {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    border: 1.5px solid var(--line-strong);
+    background: transparent;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.28s var(--km-ease-back);
+  }
+
+  .km-lap-rail.km-dark .km-lap-pip {
+    border-color: rgba(244, 244, 237, 0.34);
+  }
+
+  .km-lap-tick.is-passed .km-lap-pip {
+    background: var(--muted);
+    border-color: var(--muted);
+  }
+
+  .km-lap-rail.km-dark .km-lap-tick.is-passed .km-lap-pip {
+    background: var(--lime-muted);
+    border-color: var(--lime-muted);
+  }
+
+  .km-lap-tick:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+    transform: translateX(-2px);
+  }
+
+  .km-lap-rail.km-dark .km-lap-tick:hover {
+    color: var(--lime);
+    border-color: var(--line-dark);
+  }
+
+  .km-lap-tick.is-active {
+    background: var(--ink);
+    color: var(--lime);
+    border-color: var(--ink);
+  }
+
+  .km-lap-tick.is-active .km-lap-pip {
+    background: var(--lime);
+    border-color: var(--lime);
+    transform: scale(1.22);
+  }
+
+  .km-lap-rail.km-dark .km-lap-tick.is-active {
+    background: var(--lime);
+    color: var(--ink);
+    border-color: var(--lime);
+  }
+
+  .km-lap-rail.km-dark .km-lap-tick.is-active .km-lap-pip {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .km-lap-label {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translate3d(8px, -50%, 0);
+    padding: 3px 8px;
+    background: var(--carbon);
+    border: 1px solid var(--lime);
+    color: var(--lime);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.26s var(--km-ease-expo);
+  }
+
+  .km-lap-tick:hover .km-lap-label {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+/* ==========================================================================
+   10. SCROLL-SCRUBBED SECTION DIVIDER WIPES
+   ========================================================================== */
+[data-divider-wipe] {
+  --div-p: 0;
+}
+
+.km-divider-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(var(--div-p, 0));
+  background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 88%, var(--lime) 100%);
+  will-change: transform;
+}
+
+.workbench > .km-divider-line,
+.explore-banner > .km-divider-line {
+  background: linear-gradient(90deg, var(--lime) 0%, var(--lime) 92%, var(--on-dark) 100%);
+}
+
+/* ==========================================================================
+   11. FLOATING MATTE-CARBON HOVER TELEMETRY PREVIEW FOLLOWER
+   Desktop fine-pointer only, offset clear of .atlas-cursor-ring, hidden over dialogs.
+   ========================================================================== */
+.km-hover-preview {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .km-hover-preview {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 240;
+    pointer-events: none;
+    min-width: 218px;
+    max-width: 284px;
+    padding: 10px 12px 9px;
+    background: var(--carbon);
+    color: var(--on-dark);
+    border: 1.5px solid var(--lime);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    font-family: var(--font-mono);
+    opacity: 0;
+    scale: 0.92;
+    transform: translate3d(-400px, -400px, 0);
+    will-change: transform, opacity, scale;
+    transition:
+      opacity 0.2s var(--km-ease-smooth),
+      scale 0.26s var(--km-ease-expo);
+  }
+
+  .km-hover-preview.is-visible {
+    opacity: 1;
+    scale: 1;
+  }
+
+  body.drawer-open .km-hover-preview {
+    opacity: 0 !important;
+  }
+
+  .km-hp-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 5px;
+  }
+
+  .km-hp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--lime);
+    flex-shrink: 0;
+    animation: atlasBlink 1.4s steps(2, start) infinite;
+  }
+
+  .km-hp-code {
+    color: var(--lime);
+    white-space: nowrap;
+  }
+
+  .km-hp-tag {
+    margin-left: auto;
+    color: var(--on-dark-muted);
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 130px;
+  }
+
+  .km-hp-metric {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--on-dark);
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    margin-bottom: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 244px;
+  }
+
+  .km-hp-bar {
+    position: relative;
+    height: 3px;
+    width: 100%;
+    background: rgba(244, 244, 237, 0.14);
+    overflow: hidden;
+  }
+
+  .km-hp-fill {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--lime);
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  .km-hp-coords {
+    margin-top: 6px;
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--on-dark-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   12. HERO ARCHITECTURAL DRAFTING GRID + DARK DOT-MATRIX/SCANLINE + FOOTER WIPE
+   ========================================================================== */
+.intro[data-hero-grid]::before {
+  content: "";
+  position: absolute;
+  inset: -32px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(17, 23, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 23, 24, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: calc(0.78 + var(--grid-vel, 0) * 0.55);
+  transform: translate3d(var(--grid-x, 0px), var(--grid-y, 0px), 0);
+  will-change: transform, opacity;
+}
+
+/* Dark olive sections: crisp 1px racing-lime dot-matrix + scanline */
+[data-dark-grid] {
+  overflow: hidden;
+}
+
+[data-dark-grid]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(210, 255, 0, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.72;
+}
+
+[data-dark-grid]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(210, 255, 0, 0.28) 22%,
+    rgba(210, 255, 0, 0.42) 50%,
+    rgba(210, 255, 0, 0.28) 78%,
+    transparent 100%
+  );
+  opacity: 0;
+  animation: kmDarkScanline 10s linear infinite;
+}
+
+@keyframes kmDarkScanline {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.65;
+  }
+  92% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, 480px, 0);
+    opacity: 0;
+  }
+}
+
+/* Inline footer horizontal clip-wipe (keeps .term-cursor ▌ strictly inline) */
+html.km-js-ready .footer-disclaimer:has(> [data-clip-reveal]:not(.km-in)) {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.15;
+}
+
+html.km-js-ready .footer-disclaimer:has(> [data-clip-reveal].km-in) {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transition:
+    clip-path 0.92s var(--km-ease-expo),
+    opacity 0.42s ease;
+}
+
+/* ==========================================================================
+   13. RESPONSIVE & PREFERS-REDUCED-MOTION SAFEGUARDS
+   ========================================================================== */
+@media (max-width: 1279px) {
+  .km-lap-rail {
+    display: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-tilt],
+  .km-tilt {
+    --rx: 0deg !important;
+    --ry: 0deg !important;
+  }
+
+  [data-tilt]:not([data-dark-grid])::before,
+  .km-tilt:not([data-dark-grid])::before,
+  .km-hover-preview {
+    display: none !important;
+  }
+}
+
+body.explore-page .evidence > div:not(.km-divider-line):not(.km-watermark-layer) {
+  padding: 14px 16px;
+}
+
+body.explore-page .evidence > .boundary {
+  padding-left: 26px;
+}
+
+@media (max-width: 680px) {
+  body.explore-page > header .topbar-right {
+    display: none;
+  }
+  .topbar-left {
+    gap: 10px;
+  }
+  .hub-back-pill {
+    padding: 6px 9px;
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-vel-skew] {
+    --km-skew-mult: 0.4;
+  }
+
+  .km-watermark-text {
+    font-size: clamp(2.8rem, 14vw, 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-word,
+  .km-line,
+  .km-split-ready .km-word,
+  .km-split-ready .km-line {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .intro h1.km-split-ready em {
+    background-size: 100% 100% !important;
+    transition: none !important;
+  }
+
+  .km-curtain:not(.workbench),
+  [data-curtain]:not(.workbench) {
+    clip-path: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .workbench.km-curtain {
+    opacity: 1 !important;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)) !important;
+    animation: none !important;
+  }
+
+  .km-curtain:not([data-dark-grid])::before,
+  [data-dark-grid]::after,
+  .km-hover-preview {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .km-stagger-item,
+  .battery-result.kinetic-card,
+  .battery-result.km-filter-enter,
+  body.explore-page .claim.km-filter-enter,
+  body.explore-page #diagram.km-filter-enter {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .km-watermark-text,
+  [data-tilt],
+  .km-tilt,
+  [data-vel-skew],
+  [data-parallax],
+  [data-magnetic],
+  .km-magnetic,
+  .intro[data-hero-grid]::before {
+    transform: none !important;
+    translate: none !important;
+  }
+
+  .footer-disclaimer,
+  [data-clip-reveal] {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .km-divider-line {
+    transform: scaleX(1) !important;
+  }
+
+  .atlas-drawer .drawer-item {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

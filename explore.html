@@ -8,40 +8,54 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23111513'/%3E%3Cpath d='M12 44 L24 20 L36 38 L50 16' stroke='%23d2ff00' stroke-width='5' fill='none' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/explore/style.css">
   <link rel="stylesheet" href="assets/theme-kinetic.css">
+  <link rel="stylesheet" href="assets/motion-pack.css">
   <script defer src="assets/explore/data.js"></script>
   <script defer src="assets/explore/app.js"></script>
   <script defer src="assets/theme-kinetic.js"></script>
+  <script defer src="assets/motion-pack.js"></script>
 </head>
 <body class="explore-page">
-  <header>
+  <header id="topbar">
     <div class="topbar-left">
-      <a class="hub-back-pill magnetic" data-hub-link="hub" data-split-hover data-cursor="HUB ←" href="https://jefferylegolas.github.io/">← Portfolio Hub</a>
-      <a href="index.html" class="brand">◉ BATTERY ATLAS <small>材料探索实验室</small></a>
+      <a class="hub-back-pill magnetic" data-magnetic data-hub-link="hub" data-split-hover data-cursor="HUB ←" href="https://jefferylegolas.github.io/">← Portfolio Hub</a>
+      <a href="index.html" class="brand" data-magnetic>◉ BATTERY ATLAS <small>材料探索实验室</small></a>
     </div>
+    <nav class="atlas-nav-links" aria-label="实验导航">
+      <a href="#exploreIntro">导览</a>
+      <a href="#experiments">选择实验</a>
+      <a href="#labSection">交互实验台</a>
+      <a href="#evidenceSection">文献证据</a>
+    </nav>
     <div class="topbar-right">
-      <div class="database-stat"><span></span><b>03</b> 个探索实验<em id="atlasScrollPct" class="stat-pct">00%</em></div>
-      <a class="nav-cta-btn magnetic" href="index.html" data-split-hover data-cursor="ATLAS ↗">返回材料图谱 ↗</a>
+      <div class="database-stat"><span></span><b data-countup>03</b> 个探索实验<em id="atlasScrollPct" class="stat-pct">00%</em></div>
+      <a class="nav-cta-btn magnetic" data-magnetic href="index.html" data-split-hover data-cursor="ATLAS ↗">返回材料图谱 ↗</a>
     </div>
   </header>
 
   <main>
-    <section class="intro">
-      <svg id="atlasHeroTopo" class="hero-topo-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <section id="exploreIntro" class="intro" data-section-label="01 / OVERVIEW" data-nav-theme="light" data-hero-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-150">EXPLORE // LAB</span>
+      </div>
+      <svg id="atlasHeroTopo" class="hero-topo-svg" data-parallax="24" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path d="M-80 110 C 260 20, 560 220, 940 95 C 1180 25, 1340 85, 1520 130" />
         <path d="M-80 260 C 240 175, 580 355, 960 225 C 1220 135, 1360 205, 1520 260" />
       </svg>
       <p class="eyebrow">EXPLORE / MECHANISM LAB</p>
-      <h1>换一种材料，<br><em>会发生什么？</em></h1>
+      <h1 data-kinetic-text data-parallax="-10">换一种材料，<br><em>会发生什么？</em></h1>
       <p>用三个有文献依据的探索实验，看看材料选择背后的机制与取舍。</p>
-      <span class="badge">3 个实验 · 定性教学示意 · 文献核对 2026.09.20</span>
+      <span class="badge" data-countup>3 个实验 · 定性教学示意 · 文献核对 2026.09.20</span>
     </section>
 
-    <nav id="experiments" aria-label="选择探索实验"></nav>
+    <nav id="experiments" data-section-label="02 / EXPERIMENTS" data-nav-theme="light" data-grid-focus aria-label="选择探索实验"></nav>
 
-    <section class="lab" aria-labelledby="experimentTitle">
-      <div class="lab-heading">
+    <section id="labSection" class="lab" data-section-label="03 / WORKSPACE" data-nav-theme="light" data-curtain="up" data-divider-wipe aria-labelledby="experimentTitle">
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="140">CELL COMPARE // LAB</span>
+      </div>
+      <div class="lab-heading" data-nav-theme="dark" data-dark-grid>
         <p class="eyebrow" id="experimentNumber"></p>
-        <h2 id="experimentTitle"></h2>
+        <h2 id="experimentTitle" data-kinetic-text></h2>
         <p id="scope"></p>
       </div>
       <div class="workspace">
@@ -50,7 +64,7 @@
           <div id="diagram"></div>
           <p id="observation" aria-live="polite"></p>
           <div class="timeline">
-            <button id="play" type="button" aria-pressed="false" data-cursor="PLAY">播放示意</button>
+            <button id="play" type="button" data-magnetic="6" aria-pressed="false" data-cursor="PLAY">播放示意</button>
             <label for="progress">示意进度</label>
             <input id="progress" type="range" min="0" max="100" value="60">
             <output id="progressValue" for="progress">60%</output>
@@ -62,35 +76,38 @@
           <h3 id="variable"></h3>
           <div id="choices" class="choices" role="group" aria-label="选择材料条件"></div>
           <div id="explanation" aria-live="polite"></div>
-          <div class="conclusion"><span>你会发现</span><p id="conclusion"></p></div>
+          <div class="conclusion" data-dark-grid data-curtain="left"><span>你会发现</span><p id="conclusion"></p></div>
         </div>
       </div>
       <details class="quiz"><summary id="prompt"></summary><p id="answer"></p></details>
-      <section class="evidence">
-        <div>
+      <section id="evidenceSection" class="evidence" data-section-label="04 / EVIDENCE" data-nav-theme="light" data-curtain="up" data-divider-wipe data-grid-focus>
+        <div data-tilt data-tilt-max="2.4" data-vel-skew data-hover-preview data-preview-code="EVIDENCE" data-preview-tag="PEER-REVIEWED" data-preview-metric="Nature Comms · Science DOI">
           <p class="eyebrow">FOLLOW THE EVIDENCE</p>
-          <h3>这项结论从哪里来？</h3>
+          <h3 data-kinetic-text>这项结论从哪里来？</h3>
           <p id="evidence"></p>
           <p id="locator" class="fine"></p>
           <div id="source"></div>
         </div>
-        <div class="boundary">
-          <h3>解释到哪里为止</h3>
+        <div class="boundary" data-tilt data-tilt-max="2.4" data-vel-skew data-hover-preview data-preview-code="BOUNDARY" data-preview-tag="SCOPE" data-preview-metric="Qualitative Model Limits">
+          <h3 data-kinetic-text>解释到哪里为止</h3>
           <p id="boundary"></p>
           <a id="related" href="index.html"></a>
         </div>
       </section>
       <div class="bottom">
-        <button id="share" type="button" data-cursor="COPY">复制当前实验链接</button>
+        <button id="share" type="button" data-magnetic="6" data-cursor="COPY">复制当前实验链接</button>
         <span id="shareStatus" role="status"></span>
-        <button id="next" type="button" data-cursor="NEXT →">下一个实验 →</button>
+        <button id="next" type="button" data-magnetic="6" data-cursor="NEXT →">下一个实验 →</button>
       </div>
     </section>
 
     <noscript>请启用 JavaScript 进行交互。文献核对说明见 <a href="docs/exploration-evidence.md">证据记录</a>。</noscript>
   </main>
 
-  <footer>
+  <footer id="exploreFooter" data-section-label="05 / ARCHIVE" data-nav-theme="dark">
+    <div class="km-watermark-layer" aria-hidden="true">
+      <span class="km-watermark-text" data-parallax-x="130">MATERIAL · MECHANISM · EVIDENCE</span>
+    </div>
     <div class="footer-tab-notch" aria-hidden="true">EXPLORE LAB · BATTERY ATLAS</div>
     <div>
       <svg class="footer-sig-svg" viewBox="0 0 240 48" fill="none" aria-hidden="true">
@@ -98,7 +115,7 @@
         <path id="atlasFooterSig" class="footer-sig-live" d="M4 14 L54 16 L62 32 L96 34 L104 44 L132 18 L148 8 L162 38 L184 12 L204 28 L220 8 L236 18" />
       </svg>
       <strong class="footer-brand-title">Battery Atlas · Explore Lab</strong>
-      <p class="footer-disclaimer">从材料到机制，再回到证据。<span class="term-cursor" aria-hidden="true">▌</span></p>
+      <p class="footer-disclaimer"><span data-clip-reveal>从材料到机制，再回到证据。</span><span class="term-cursor" aria-hidden="true">▌</span></p>
     </div>
     <div class="footer-right">
       <a class="wipe-link" data-hub-link="hub" href="https://jefferylegolas.github.io/">Portfolio Hub ↗</a>
