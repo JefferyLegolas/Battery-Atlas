@@ -122,18 +122,136 @@
 .mechanism-zoom-caption{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 0 0}
 @media(max-width:700px){.mechanism-canvas-shell{padding:10px}.mechanism-canvas img{min-width:720px}.mechanism-zoom{right:10px;bottom:10px;min-height:44px}.mechanism-zoom-stage{padding:10px}.mechanism-zoom-stage img{min-width:720px}}
 </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23111513'/%3E%3Cpath d='M12 44 L24 20 L36 38 L50 16' stroke='%23d2ff00' stroke-width='5' fill='none' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E"><link rel="stylesheet" href="assets/theme-kinetic.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>材料电池图谱 <small>BATTERY ATLAS / MATERIAL EDITION</small></span></a><div class="database-stat"><span></span><b id="systemCount">27</b> 个体系 · 核查 2026.09.09</div></header>
+<!-- Kinetic Lime Curtain Preloader -->
+<div id="atlasPreloader" class="atlas-preloader" aria-hidden="true">
+  <div class="atlas-pre-inner">
+    <div class="atlas-pre-meta"><span>TS // BATTERY ATLAS v2.6</span><span id="atlasPrePct">000%</span></div>
+    <div class="atlas-pre-title"><span>BATTERY</span><em>ATLAS</em></div>
+    <div class="atlas-pre-bar"><div id="atlasPreFill" class="atlas-pre-fill"></div></div>
+    <div class="atlas-pre-meta"><span>27 CHEMISTRIES · PERIODIC MATERIAL PICKER · EVIDENCE DB</span><span>CLICK TO SKIP</span></div>
+  </div>
+</div>
+
+<!-- Fixed Architectural Header -->
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-back-pill magnetic" data-hub-link="hub" data-split-hover data-cursor="HUB ←" href="https://jefferylegolas.github.io/">← Portfolio Hub</a>
+    <a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i></span><span>材料电池图谱 <small>BATTERY ATLAS · MATERIAL EDITION</small></span></a>
+  </div>
+  <div class="topbar-right">
+    <div class="database-stat"><span></span><b id="systemCount">27</b> 个体系<em id="atlasScrollPct" class="stat-pct">00%</em></div>
+    <a class="nav-cta-btn magnetic" href="explore.html" data-split-hover data-cursor="LABS ↗">Explore Labs</a>
+    <button id="atlasMenuBtn" class="menu-square magnetic" type="button" aria-label="打开导航抽屉" aria-expanded="false" aria-controls="atlasDrawer" data-cursor="MENU">
+      <svg class="menu-ring-svg" viewBox="0 0 40 40" aria-hidden="true">
+        <rect class="menu-ring-track" x="1.5" y="1.5" width="37" height="37" rx="2" />
+        <rect id="atlasMenuRing" class="menu-ring-fill" x="1.5" y="1.5" width="37" height="37" rx="2" />
+      </svg>
+      <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<!-- Fullscreen Dark-Olive Editorial Navigation Drawer -->
+<div id="atlasDrawer" class="atlas-drawer" aria-hidden="true">
+  <svg class="atlas-drawer-topo" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 160 C 260 60, 520 260, 860 140 S 1180 40, 1260 150" />
+    <path d="M-40 360 C 280 260, 540 460, 880 320 S 1160 220, 1260 360" />
+    <path d="M-40 580 C 240 480, 580 680, 920 510 S 1150 440, 1260 580" />
+  </svg>
+  <div class="atlas-drawer-inner">
+    <div>
+      <div class="drawer-kicker">BATTERY ATLAS SYSTEM MAP · 27 CHEMISTRIES</div>
+      <div class="drawer-spec-grid">
+        <div class="drawer-spec-card active" data-spec-card="1"><span>01 · FILTER</span><strong>三电极材料筛选台</strong><small>正极 / 电解质 / 负极多条件组合与元素周期表检索</small></div>
+        <div class="drawer-spec-card" data-spec-card="2"><span>02 · DATABASE</span><strong>27 个电池体系档案</strong><small>覆盖 LFP / LMFP / NMC / 固态 / 钠离子 / 液流与金属空气</small></div>
+        <div class="drawer-spec-card" data-spec-card="3"><span>03 · EXPLORE</span><strong>3 个文献机制探索实验</strong><small>硅碳膨胀、钛酸锂电位差与固态硅界面碳添加剂交互示意</small></div>
+        <div class="drawer-spec-card" data-spec-card="4"><span>04 · ECOSYSTEM</span><strong>Tianli Engineering Hub</strong><small>一键联动 UCL 锂电池热失控实验室与利物浦 GaN 肖特基平台</small></div>
+      </div>
+    </div>
+    <div>
+      <div class="drawer-link-list">
+        <a href="#workbenchSection" class="drawer-item active" data-spec="1"><span class="di-num">01</span><span class="di-text">MATERIAL WORKBENCH</span><svg class="di-wave" viewBox="0 0 110 14" aria-hidden="true"><path d="M2 7 Q 15 1, 28 7 T 54 7 T 80 7 T 108 7" /></svg></a>
+        <a href="#resultsSection" class="drawer-item" data-spec="2"><span class="di-num">02</span><span class="di-text">27 CHEMISTRIES</span><svg class="di-wave" viewBox="0 0 110 14" aria-hidden="true"><path d="M2 7 Q 15 1, 28 7 T 54 7 T 80 7 T 108 7" /></svg></a>
+        <a href="explore.html" class="drawer-item" data-spec="3"><span class="di-num">03</span><span class="di-text">EXPLORE 3 LABS ↗</span><svg class="di-wave" viewBox="0 0 110 14" aria-hidden="true"><path d="M2 7 Q 15 1, 28 7 T 54 7 T 80 7 T 108 7" /></svg></a>
+        <button type="button" class="drawer-item" data-spec="2" data-open-compare="true"><span class="di-num">04</span><span class="di-text">COMPARE CHEMISTRIES</span><svg class="di-wave" viewBox="0 0 110 14" aria-hidden="true"><path d="M2 7 Q 15 1, 28 7 T 54 7 T 80 7 T 108 7" /></svg></button>
+        <a class="drawer-item" data-hub-link="hub" data-spec="4" href="https://jefferylegolas.github.io/"><span class="di-num">05</span><span class="di-text">PORTFOLIO HUB ↗</span><svg class="di-wave" viewBox="0 0 110 14" aria-hidden="true"><path d="M2 7 Q 15 1, 28 7 T 54 7 T 80 7 T 108 7" /></svg></a>
+      </div>
+      <div class="drawer-foot-links">
+        <a class="wipe-link" data-hub-link="battery" href="https://jefferylegolas.github.io/lithium-battery-thesis/">Battery Safety Lab ↗</a>
+        <a class="wipe-link" data-hub-link="gan" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/">GaN Device Lab ↗</a>
+        <a class="wipe-link" href="https://github.com/JefferyLegolas/Battery-Atlas" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <main>
-<section class="intro"><div><p class="eyebrow">FROM ELEMENTS TO MATERIALS · 02</p><h1>选对材料，<br><em>找到电池体系。</em></h1></div><div><p class="lede">从化学名称和材料结构出发，检索正极、负极与电解质的完整组合，再了解背后的生产商与公开证据。</p><p class="coverage" id="coverage"></p></div></section>
-<aside style="margin:0 0 24px;padding:22px;background:#eaf2de;border:1px solid #c3d5ad;line-height:1.8"><strong>新 · 材料探索实验室</strong><br>换成硅会怎样？钛酸锂为什么改变电压？固态硅负极里的碳越多越好吗？<br><a href="explore.html" style="display:inline-block;margin-top:10px;color:#10221c;font-weight:700">进入三个探索实验 →</a></aside>
-<section class="workbench" aria-label="电池材料筛选器"><div class="workbench-head"><div><span class="section-index">01</span><h2>配置材料条件</h2></div><button class="text-button" id="clearAll" type="button">清空全部</button></div><div class="slots">
-<article class="slot "><div class="slot-top"><span class="slot-number">A</span><span class="polarity positive">＋</span></div><div class="slot-copy"><h3>正极材料</h3><p>CATHODE</p></div><div class="chips" id="cathodeChips"></div><button class="add-element" data-open="cathode" type="button">＋ 选择材料</button></article><div class="connector" aria-hidden="true"><span></span><b>ION FLOW</b><span></span></div><article class="slot electrolyte"><div class="slot-top"><span class="slot-number">E</span><span class="polarity neutral">↔</span></div><div class="slot-copy"><h3>电解液 / 电解质</h3><p>ELECTROLYTE</p></div><div class="chips" id="electrolyteChips"></div><button class="add-element" data-open="electrolyte" type="button">＋ 选择材料</button></article><div class="connector" aria-hidden="true"><span></span><b>ION FLOW</b><span></span></div><article class="slot "><div class="slot-top"><span class="slot-number">B</span><span class="polarity negative">−</span></div><div class="slot-copy"><h3>负极材料</h3><p>ANODE</p></div><div class="chips" id="anodeChips"></div><button class="add-element" data-open="anode" type="button">＋ 选择材料</button></article>
-</div><p class="logic-note"><span>匹配逻辑</span> 同栏多选为“或”的候选方案，三栏之间取“且”；空栏不限。复合材料是独立条目，多选不代表混合制造。</p><div class="examples"><span>试一试</span><button data-example="lfp">磷酸铁锂 + 石墨</button><button data-example="sodium">硬碳钠电池</button><button data-example="solid">微米硅 + 固体电解质</button></div></section>
+<section class="intro">
+  <svg id="atlasHeroTopo" class="hero-topo-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-80 110 C 260 20, 560 220, 940 95 C 1180 25, 1340 85, 1520 130" />
+    <path d="M-80 260 C 240 175, 580 355, 960 225 C 1220 135, 1360 205, 1520 260" />
+    <path d="M-80 410 C 280 330, 620 490, 980 370 C 1240 285, 1380 355, 1520 410" />
+  </svg>
+  <div><p class="eyebrow">FROM ELEMENTS TO MATERIALS · 27 CHEMISTRIES</p><h1>选对材料，<br><em>找到电池体系。</em></h1></div>
+  <div><p class="lede">从化学名称和材料结构出发，检索正极、负极与电解质的完整组合，再了解背后的生产商与公开证据。</p><p class="coverage" id="coverage"></p></div>
+</section>
+
+<!-- Scroll-Velocity Kinetic Marquee -->
+<div class="atlas-marquee" aria-hidden="true">
+  <div class="atlas-marquee-track" id="atlasMarqueeTrack">
+    <div class="atlas-marquee-seq">
+      <span>LFP / LMFP / NMC / NCA</span><i></i>
+      <span class="mq-lime">SOLID-STATE SULFIDE</span><i></i>
+      <span>SODIUM-ION HARD CARBON</span><i></i>
+      <span class="mq-lime">VRFB &amp; IRON FLOW</span><i></i>
+      <span>PERIODIC TABLE PICKER</span><i></i>
+      <span class="mq-lime">27 EVIDENCE-BACKED CHEMISTRIES</span><i></i>
+    </div>
+    <div class="atlas-marquee-seq">
+      <span>LFP / LMFP / NMC / NCA</span><i></i>
+      <span class="mq-lime">SOLID-STATE SULFIDE</span><i></i>
+      <span>SODIUM-ION HARD CARBON</span><i></i>
+      <span class="mq-lime">VRFB &amp; IRON FLOW</span><i></i>
+      <span>PERIODIC TABLE PICKER</span><i></i>
+      <span class="mq-lime">27 EVIDENCE-BACKED CHEMISTRIES</span><i></i>
+    </div>
+  </div>
+</div>
+
+<aside class="explore-banner">
+  <div>
+    <span class="explore-banner-kicker">INTERACTIVE MECHANISM LAB · 03 EXPERIMENTS</span>
+    <strong>材料探索实验室 · 换一种材料会发生什么？</strong>
+    <p>换成硅会怎样？钛酸锂为什么改变电压？固态硅负极里的碳越多越好吗？</p>
+  </div>
+  <a href="explore.html" class="explore-banner-cta magnetic" data-split-hover data-cursor="EXPLORE ↗">进入三个探索实验 →</a>
+</aside>
+<section id="workbenchSection" class="workbench" aria-label="电池材料筛选器"><div class="workbench-head"><div><span class="section-index">01</span><h2>配置材料条件</h2></div><button class="text-button" id="clearAll" type="button">清空全部</button></div><div class="slots">
+<article class="slot "><div class="slot-top"><span class="slot-number">A</span><span class="polarity positive">＋</span></div><div class="slot-copy"><h3>正极材料</h3><p>CATHODE</p></div><div class="chips" id="cathodeChips"></div><button class="add-element" data-open="cathode" data-cursor="PICK" type="button">＋ 选择材料</button></article><div class="connector" aria-hidden="true"><span></span><b>ION FLOW</b><span></span></div><article class="slot electrolyte"><div class="slot-top"><span class="slot-number">E</span><span class="polarity neutral">↔</span></div><div class="slot-copy"><h3>电解液 / 电解质</h3><p>ELECTROLYTE</p></div><div class="chips" id="electrolyteChips"></div><button class="add-element" data-open="electrolyte" data-cursor="PICK" type="button">＋ 选择材料</button></article><div class="connector" aria-hidden="true"><span></span><b>ION FLOW</b><span></span></div><article class="slot "><div class="slot-top"><span class="slot-number">B</span><span class="polarity negative">−</span></div><div class="slot-copy"><h3>负极材料</h3><p>ANODE</p></div><div class="chips" id="anodeChips"></div><button class="add-element" data-open="anode" data-cursor="PICK" type="button">＋ 选择材料</button></article>
+</div><p class="logic-note"><span>匹配逻辑</span> 同栏多选为“或”的候选方案，三栏之间取“且”；空栏不限。复合材料是独立条目，多选不代表混合制造。</p><div class="examples"><span>试一试</span><button data-example="lfp" data-cursor="TRY">磷酸铁锂 + 石墨</button><button data-example="sodium" data-cursor="TRY">硬碳钠电池</button><button data-example="solid" data-cursor="TRY">微米硅 + 固体电解质</button></div></section>
 <aside class="scope-note">这是持续扩充的公开资料库，不是“全球所有电池”的穷尽清单。匹配表示命中已收录的典型或文献方案，不等于配方认证。企业按体系关联，不代表使用所显示的实验配方。</aside>
-<section class="results-section"><div class="saved-toolbar"><button id="favoritesOnly" aria-pressed="false">☆ 只看收藏</button><button id="shareResults">分享当前筛选</button><span>收藏仅存于当前浏览器，清除网站数据会删除收藏。</span></div><p id="saveStatus" role="status" aria-live="polite"></p><div class="results-head"><div><span class="section-index">02</span><h2>匹配的电池体系</h2></div><div class="results-meta"><strong id="matchCount">0</strong><span>RESULTS</span></div></div><div class="filter-row"><div class="tabs" aria-label="体系成熟度筛选"><button class="tab active" data-status="all" aria-pressed="true">全部</button><button class="tab " data-status="commercial" aria-pressed="false">商业化体系</button><button class="tab " data-status="pilot" aria-pressed="false">示范 / 早期</button><button class="tab " data-status="research" aria-pressed="false">研究中</button></div><label class="search-results"><input id="resultSearch" type="search" aria-label="搜索体系、材料或企业" placeholder="搜索体系、材料或企业"></label></div><p class="result-notice">企业标签区分量产、研发与历史记录；“代表性生产商”不代表统一市场排名。</p><div id="matchExplanation" class="match-explanation" aria-live="polite"></div><div id="resultGrid" class="result-grid"></div><div class="empty-state" id="emptyState" hidden><span>∅</span><h3>未找到已收录的完整方案</h3><div id="emptyDiagnosis"></div><button id="resetEmpty">重置筛选</button></div><p id="liveStatus" class="sr-only" aria-live="polite"></p></section>
-</main><footer><p>资料用于检索与学习，不替代电化学验证、安全评估或采购尽调。数据不会自动实时更新。</p><button id="exportJson">导出结果与证据 ↓</button></footer>
+<section id="resultsSection" class="results-section"><div class="saved-toolbar"><button id="favoritesOnly" aria-pressed="false">☆ 只看收藏</button><button id="shareResults">分享当前筛选</button><span>收藏仅存于当前浏览器，清除网站数据会删除收藏。</span></div><p id="saveStatus" role="status" aria-live="polite"></p><div class="results-head"><div><span class="section-index">02</span><h2>匹配的电池体系</h2></div><div class="results-meta"><strong id="matchCount">0</strong><span>RESULTS</span></div></div><div class="filter-row"><div class="tabs" aria-label="体系成熟度筛选"><button class="tab active" data-status="all" aria-pressed="true">全部</button><button class="tab " data-status="commercial" aria-pressed="false">商业化体系</button><button class="tab " data-status="pilot" aria-pressed="false">示范 / 早期</button><button class="tab " data-status="research" aria-pressed="false">研究中</button></div><label class="search-results"><input id="resultSearch" type="search" aria-label="搜索体系、材料或企业" placeholder="搜索体系、材料或企业"></label></div><p class="result-notice">企业标签区分量产、研发与历史记录；“代表性生产商”不代表统一市场排名。</p><div id="matchExplanation" class="match-explanation" aria-live="polite"></div><div id="resultGrid" class="result-grid"></div><div class="empty-state" id="emptyState" hidden><span>∅</span><h3>未找到已收录的完整方案</h3><div id="emptyDiagnosis"></div><button id="resetEmpty">重置筛选</button></div><p id="liveStatus" class="sr-only" aria-live="polite"></p></section>
+</main>
+<footer>
+  <div class="footer-tab-notch" aria-hidden="true">BATTERY ATLAS · TS // 2026</div>
+  <div>
+    <svg class="footer-sig-svg" viewBox="0 0 240 48" fill="none" aria-hidden="true">
+      <path class="footer-sig-ghost" d="M4 14 L54 16 L62 32 L96 34 L104 44 L132 18 L148 8 L162 38 L184 12 L204 28 L220 8 L236 18" />
+      <path id="atlasFooterSig" class="footer-sig-live" d="M4 14 L54 16 L62 32 L96 34 L104 44 L132 18 L148 8 L162 38 L184 12 L204 28 L220 8 L236 18" />
+    </svg>
+    <strong class="footer-brand-title">Battery Atlas · Tianli Shi</strong>
+    <p class="footer-disclaimer">资料用于检索与学习，不替代电化学验证、安全评估或采购尽调。数据不会自动实时更新。<span class="term-cursor" aria-hidden="true">▌</span></p>
+  </div>
+  <div class="footer-right">
+    <a class="wipe-link" data-hub-link="hub" href="https://jefferylegolas.github.io/">Portfolio Hub ↗</a>
+    <a class="wipe-link" href="explore.html">Explore Labs ↗</a>
+    <a class="wipe-link" href="https://github.com/JefferyLegolas/Battery-Atlas" target="_blank" rel="noopener">GitHub ↗</a>
+    <button id="exportJson" class="magnetic" data-cursor="JSON ↓" type="button">导出结果与证据 ↓</button>
+  </div>
+</footer>
 <dialog id="materialDialog" class="atlas-dialog" aria-labelledby="pickerTitle"><div class="dialog-heading"><div><p class="eyebrow">MATERIAL SELECTOR</p><h2 id="pickerTitle">选择材料</h2></div><button class="close-button" data-close="materialDialog" aria-label="关闭材料选择器">×</button></div><p class="result-notice">元素仅用于查找材料；例如选 C 可找到石墨和硬碳，但不会把两者合并。</p><div class="picker-controls"><input id="materialSearch" type="search" aria-label="搜索材料" placeholder="材料名、化学式或别名，如 LFP、石墨"></div><details class="periodic-panel" open><summary>通过元素周期表查找材料</summary><p class="result-notice">点击元素筛选，再次点击取消。淡色且标记“·”表示此位置尚未收录相关材料，不代表不能用于电池。手机可左右滑动周期表。</p><div class="periodic-toolbar"><span id="elementStatus" aria-live="polite">所有元素</span><button type="button" data-element-clear="true">清除元素筛选</button></div><div class="periodic-scroll" tabindex="0" role="region" aria-label="元素周期表，可横向滚动"><div id="periodicTable" class="periodic-table"></div></div><p class="periodic-legend"><span>绿色：主表</span><span>蓝色：镧系</span><span>紫色：锕系</span><span>✓ 当前元素</span></p></details><div id="materialList" class="material-list"></div><div class="dialog-foot"><span id="pickerCount"></span><button class="primary" data-close="materialDialog">完成选择</button></div></dialog>
 <dialog id="detailDialog" class="atlas-dialog detail-dialog" aria-labelledby="detailTitle"><div class="dialog-heading"><span class="eyebrow">BATTERY DOSSIER</span><button class="close-button" data-close="detailDialog" aria-label="关闭电池介绍">×</button></div><div id="detailContent"></div></dialog><dialog id="mechanismDialog" class="atlas-dialog mechanism-dialog" aria-labelledby="mechanismZoomTitle"><div class="dialog-heading"><div><p class="eyebrow">MECHANISM VIEWER</p><h2 id="mechanismZoomTitle">机制图放大</h2></div><button class="close-button" data-close="mechanismDialog" aria-label="关闭机制图放大">×</button></div><div class="mechanism-zoom-stage"><img id="mechanismZoomImage" alt=""></div><p id="mechanismZoomCaption" class="mechanism-zoom-caption"></p></dialog>
 <dialog id="shareDialog" class="atlas-dialog" aria-labelledby="shareTitle"><div class="dialog-heading"><h2 id="shareTitle">分享链接</h2><button class="close-button" data-close="shareDialog" aria-label="关闭分享">×</button></div><p>链接包含所选电池或材料筛选条件，不包含你的收藏。任何获得链接的人都可以浏览网站。</p><label for="shareUrl">可复制的链接</label><textarea id="shareUrl" readonly rows="4"></textarea><div class="saved-toolbar"><button id="copyShare">复制链接</button><button id="nativeShare">系统分享</button></div><p id="shareStatus" role="status" aria-live="polite"></p></dialog><dialog id="compareDialog" class="atlas-dialog compare-dialog" aria-labelledby="compareTitle"><div class="dialog-heading"><div><p class="eyebrow">PERFORMANCE COMPARISON</p><h2 id="compareTitle">电池性能对比</h2></div><button class="close-button" data-close="compareDialog" aria-label="关闭电池对比">×</button></div><div class="compare-selectors"><label>A · 第一种电池<select id="compareFirst"></select></label><label>B · 第二种电池<select id="compareSecond"></select></label></div><p id="compareStatus" role="status" aria-live="polite"></p><div id="compareSuggestions"></div><div id="compareContent"></div></dialog><noscript><p>请启用 JavaScript 以使用材料检索。</p></noscript><script>globalThis.AtlasReady = (async () => {
@@ -582,4 +700,5 @@ if (context?.registerTool) {
  if(grid) grid.innerHTML='<div class="empty-state"><h3>数据加载失败</h3><p>请通过本地 HTTP 服务器打开页面，并确认 data 目录完整。</p></div>';
 });
 </script>
+<script defer src="assets/theme-kinetic.js"></script>
 </body></html>
